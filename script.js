@@ -174,26 +174,25 @@
       ]
     },
     {
-      name: "Wall Jumper",
-      spawn: { x: 60, y: 420 },
-      goal: { x: 860, y: 95, r: 22 },
+      name: "Timed Shifts",
+      spawn: { x: 45, y: 340 },
+      goal: { x: 740, y: 155, r: 22 },
       platforms: [
-        { x: 0, y: 480, w: 260, h: 60, type: "solid" },
-        // Chimney walls
-        { x: 260, y: 140, w: 28, h: 340, type: "solid" },
-        { x: 410, y: 80, w: 28, h: 340, type: "B" },
-        { x: 410, y: 420, w: 160, h: 24, type: "A" },
-        { x: 610, y: 330, w: 28, h: 210, type: "A" },
-        { x: 740, y: 140, w: 220, h: 30, type: "solid" },
-        { x: 610, y: 210, w: 110, h: 24, type: "B" }
+        createFloor(0, 390, 150, 60, "shared"),
+        createMovingPlatform(170, 355, 110, 20, 270, 355, 85, "front"),
+        createCrusher(285, 140, 28, 70, 310, 140, "shared"),
+        createFloor(380, 310, 110, 22, "back"),
+        createMovingPlatform(510, 270, 100, 20, 510, 175, 75, "front"),
+        createWall(630, 155, 22, 130, "back"),
+        createFloor(675, 195, 125, 30, "shared")
       ],
       cores: [
-        { x: 335, y: 280 },
-        { x: 490, y: 380 },
-        { x: 665, y: 170 }
+        { x: 245, y: 315 },
+        { x: 435, y: 270 },
+        { x: 560, y: 145 }
       ],
       spikes: [
-        { x: 288, y: 520, w: 672, h: 20 }
+        createSpike(150, 434, 650, 16, "shared")
       ]
     },
     {
