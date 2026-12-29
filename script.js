@@ -14,13 +14,25 @@
   const deathsDisplay = document.getElementById("deaths-display");
 
   const startOverlay = document.getElementById("start-overlay");
+  const levelsOverlay = document.getElementById("levels-overlay");
+  const howtoOverlay = document.getElementById("howto-overlay");
+  const settingsOverlay = document.getElementById("settings-overlay");
   const pauseOverlay = document.getElementById("pause-overlay");
   const levelOverlay = document.getElementById("level-overlay");
   const victoryOverlay = document.getElementById("victory-overlay");
   const levelStats = document.getElementById("level-stats");
   const finalStats = document.getElementById("final-stats");
+  const levelsList = document.getElementById("levels-list");
 
   const startBtn = document.getElementById("start-btn");
+  const levelsBtn = document.getElementById("levels-btn");
+  const howtoBtn = document.getElementById("howto-btn");
+  const settingsBtn = document.getElementById("settings-btn");
+  const levelsBackBtn = document.getElementById("levels-back-btn");
+  const howtoBackBtn = document.getElementById("howto-back-btn");
+  const settingsBackBtn = document.getElementById("settings-back-btn");
+  const settingsSoundBtn = document.getElementById("settings-sound-btn");
+  const resetScoresBtn = document.getElementById("reset-scores-btn");
   const resumeBtn = document.getElementById("resume-btn");
   const pauseRestartBtn = document.getElementById("pause-restart-btn");
   const nextLevelBtn = document.getElementById("next-level-btn");
@@ -431,6 +443,9 @@
       gameShell.classList.toggle("is-playing", state === "playing");
     }
     startOverlay.classList.toggle("active", state === "start");
+    levelsOverlay.classList.toggle("active", state === "levels");
+    howtoOverlay.classList.toggle("active", state === "howto");
+    settingsOverlay.classList.toggle("active", state === "settings");
     pauseOverlay.classList.toggle("active", state === "paused");
     levelOverlay.classList.toggle("active", state === "level_complete");
     victoryOverlay.classList.toggle("active", state === "victory");
@@ -487,6 +502,28 @@
   function toggleMute() {
     Sound.muted = !Sound.muted;
     muteBtn.textContent = Sound.muted ? "🔇" : "🔊";
+    if (settingsSoundBtn) {
+      settingsSoundBtn.textContent = Sound.muted ? "OFF" : "ON";
+    }
+  }
+
+  function renderLevelsMenu() {
+    if (!levelsList) return;
+    levelsList.innerHTML = "";
+    LEVELS.forEach((lvl, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "level-item-btn";
+      const best = bestScores[idx] || 0;
+      btn.innerHTML = `<span>${idx + 1}. ${lvl.name}</span><span>Best: ${best}</span>`;
+      btn.addEventListener("click", () => {
+        Sound.init();
+        deaths = 0;
+        totalTime = 0;
+        loadLevel(idx);
+        setOverlay("playing");
+      });
+      levelsList.appendChild(btn);
+    });
   }
 
   // Button Listeners
@@ -496,6 +533,29 @@
     totalTime = 0;
     loadLevel(0);
     setOverlay("playing");
+  });
+
+  levelsBtn.addEventListener("click", () => {
+    renderLevelsMenu();
+    setOverlay("levels");
+  });
+  howtoBtn.addEventListener("click", () => setOverlay("howto"));
+  settingsBtn.addEventListener("click", () => setOverlay("settings"));
+  levelsBackBtn.addEventListener("click", () => setOverlay("start"));
+  howtoBackBtn.addEventListener("click", () => setOverlay("start"));
+  settingsBackBtn.addEventListener("click", () => setOverlay("start"));
+  settingsSoundBtn.addEventListener("click", toggleMute);
+  resetScoresBtn.addEventListener("click", () => {
+    bestScores = {};
+    try {
+      localStorage.removeItem(BEST_SCORES_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+    resetScoresBtn.textContent = "CLEARED!";
+    setTimeout(() => {
+      resetScoresBtn.textContent = "RESET";
+    }, 1000);
   });
 
   resumeBtn.addEventListener("click", () => setOverlay("playing"));

@@ -34,19 +34,58 @@
     <main class="canvas-wrapper">
       <canvas id="gameCanvas" width="800" height="450"></canvas>
 
-      <!-- Start Overlay -->
+      <!-- Start Overlay (Main Menu) -->
       <div class="overlay active" id="start-overlay">
         <div class="overlay-card">
           <h1>WALL <span>SWAP</span></h1>
-          <p class="subtitle">Shift dimensions. Master the walls. Reach the portal.</p>
-          <div class="controls-grid">
-            <div class="control-item"><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> <span>Move</span></div>
-            <div class="control-item"><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Z</kbd> <span>Jump &amp; Wall-Jump</span></div>
-            <div class="control-item"><kbd>SPACE</kbd> / <kbd>SHIFT</kbd> <span>Swap Phase</span></div>
-            <div class="control-item"><kbd>R</kbd> <span>Restart Level</span></div>
+          <p class="subtitle">Shift dimensions. Master the walls. Beat the clock.</p>
+          <div class="menu-buttons">
+            <button class="primary-btn" id="start-btn">PLAY</button>
+            <button class="secondary-btn" id="levels-btn">LEVELS</button>
+            <button class="secondary-btn" id="howto-btn">HOW TO PLAY</button>
+            <button class="secondary-btn" id="settings-btn">SETTINGS</button>
           </div>
-          <p class="tip">Solid <span class="cyan-text">Cyan</span> &amp; <span class="orange-text">Orange</span> paths swap between solid and ghosted when you shift phase!</p>
-          <button class="primary-btn" id="start-btn">START GAME</button>
+        </div>
+      </div>
+
+      <!-- Levels Overlay -->
+      <div class="overlay" id="levels-overlay">
+        <div class="overlay-card">
+          <h2>SELECT LEVEL</h2>
+          <div class="levels-list" id="levels-list"></div>
+          <button class="secondary-btn" id="levels-back-btn">BACK</button>
+        </div>
+      </div>
+
+      <!-- How To Play Overlay -->
+      <div class="overlay" id="howto-overlay">
+        <div class="overlay-card howto-card">
+          <h2>HOW TO PLAY</h2>
+          <div class="howto-sections">
+            <p><strong>Gameplay:</strong> Switch between <span class="cyan-text">Cyan (Front)</span> and <span class="orange-text">Orange (Back)</span> paths to cross gaps and reach the green exit door before the countdown timer hits zero.</p>
+            <p><strong>Controls:</strong> <kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Move &bull; <kbd>W</kbd>/<kbd>↑</kbd>/<kbd>Z</kbd> Jump &amp; Wall-Jump &bull; <kbd>SPACE</kbd>/<kbd>SHIFT</kbd> Swap Path &bull; <kbd>P</kbd> Pause &bull; <kbd>R</kbd> Restart.</p>
+            <p><strong>Obstacles:</strong> Avoid red spikes, falling off-screen, and moving red crushers. You cannot swap if a solid object on the other path overlaps you.</p>
+            <p><strong>Stars &amp; Score:</strong> Collect all <strong>3 Gold Stars</strong> in each level. Your score combines collected stars and remaining time.</p>
+          </div>
+          <button class="secondary-btn" id="howto-back-btn">BACK</button>
+        </div>
+      </div>
+
+      <!-- Settings Overlay -->
+      <div class="overlay" id="settings-overlay">
+        <div class="overlay-card">
+          <h2>SETTINGS</h2>
+          <div class="settings-list">
+            <div class="setting-row">
+              <span>Sound Effects</span>
+              <button class="secondary-btn" id="settings-sound-btn">ON</button>
+            </div>
+            <div class="setting-row">
+              <span>Best Scores</span>
+              <button class="secondary-btn" id="reset-scores-btn">RESET</button>
+            </div>
+          </div>
+          <button class="secondary-btn" id="settings-back-btn">BACK</button>
         </div>
       </div>
 
