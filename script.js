@@ -196,30 +196,30 @@
       ]
     },
     {
-      name: "Phase Gate",
-      spawn: { x: 50, y: 420 },
-      goal: { x: 880, y: 420, r: 22 },
+      name: "Dual Paths",
+      spawn: { x: 45, y: 340 },
+      goal: { x: 740, y: 200, r: 22 },
       platforms: [
-        { x: 0, y: 480, w: 220, h: 60, type: "solid" },
-        // Gate 1: A wall blocking, B floor underneath
-        { x: 250, y: 460, w: 140, h: 24, type: "B" },
-        { x: 320, y: 320, w: 24, h: 140, type: "A" },
-        // Mid island
-        { x: 430, y: 400, w: 130, h: 24, type: "solid" },
-        // Gate 2: B wall blocking, A floor
-        { x: 600, y: 360, w: 140, h: 24, type: "A" },
-        { x: 660, y: 220, w: 24, h: 140, type: "B" },
-        // End platform
-        { x: 780, y: 465, w: 180, h: 75, type: "solid" }
+        createFloor(0, 390, 140, 60, "shared"),
+        // Front path (Cyan) - upper route with a gap & wall
+        createFloor(165, 315, 130, 22, "front"),
+        createWall(295, 210, 22, 105, "back"),
+        createFloor(335, 255, 135, 22, "front"),
+        // Back path (Orange) - lower route with a gap & wall
+        createFloor(175, 385, 140, 22, "back"),
+        createWall(390, 290, 22, 110, "front"),
+        createFloor(465, 345, 140, 22, "back"),
+        // Final convergence
+        createFloor(550, 240, 110, 22, "front"),
+        createFloor(680, 240, 120, 30, "shared")
       ],
       cores: [
-        { x: 320, y: 280 },
-        { x: 495, y: 360 },
-        { x: 660, y: 180 }
+        { x: 230, y: 275 },
+        { x: 400, y: 215 },
+        { x: 535, y: 305 }
       ],
       spikes: [
-        { x: 220, y: 520, w: 560, h: 20 },
-        { x: 465, y: 384, w: 60, h: 16 }
+        createSpike(140, 434, 660, 16, "shared")
       ]
     },
     {
