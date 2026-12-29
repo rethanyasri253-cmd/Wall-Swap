@@ -246,28 +246,28 @@
       ]
     },
     {
-      name: "The Gauntlet",
-      spawn: { x: 50, y: 220 },
-      goal: { x: 890, y: 220, r: 22 },
+      name: "Final Convergence",
+      spawn: { x: 40, y: 200 },
+      goal: { x: 745, y: 150, r: 22 },
       platforms: [
-        { x: 10, y: 270, w: 130, h: 26, type: "solid" },
-        { x: 190, y: 310, w: 110, h: 22, type: "A" },
-        { x: 340, y: 250, w: 24, h: 160, type: "B" },
-        { x: 340, y: 410, w: 140, h: 22, type: "A" },
-        { x: 520, y: 330, w: 110, h: 22, type: "B" },
-        { x: 660, y: 230, w: 24, h: 170, type: "A" },
-        { x: 660, y: 140, w: 110, h: 22, type: "B" },
-        { x: 820, y: 265, w: 130, h: 26, type: "solid" }
+        createFloor(0, 250, 110, 24, "shared"),
+        createMovingPlatform(130, 290, 95, 20, 215, 290, 90, "front"),
+        createWall(270, 170, 22, 130, "back"),
+        createFloor(310, 345, 115, 22, "back"),
+        createCrusher(355, 135, 28, 60, 285, 180, "shared"),
+        createMovingPlatform(455, 310, 95, 20, 455, 200, 85, "front"),
+        createWall(575, 120, 22, 140, "front"),
+        createFloor(575, 260, 90, 22, "back"),
+        createFloor(685, 190, 115, 26, "shared")
       ],
       cores: [
-        { x: 245, y: 270 },
-        { x: 410, y: 370 },
-        { x: 575, y: 290 },
-        { x: 715, y: 100 }
+        { x: 205, y: 245 },
+        { x: 368, y: 310 },
+        { x: 502, y: 165 },
+        { x: 620, y: 220 }
       ],
       spikes: [
-        { x: 0, y: 520, w: 960, h: 20 },
-        { x: 380, y: 394, w: 50, h: 16 }
+        createSpike(0, 434, 800, 16, "shared")
       ]
     }
   ];
