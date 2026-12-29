@@ -263,8 +263,7 @@
       cores: [
         { x: 205, y: 245 },
         { x: 368, y: 310 },
-        { x: 502, y: 165 },
-        { x: 620, y: 220 }
+        { x: 502, y: 165 }
       ],
       spikes: [
         createSpike(0, 434, 800, 16, "shared")
@@ -283,6 +282,13 @@
   let screenShake = 0;
   let particles = [];
   let levelCores = [];
+  const BEST_SCORES_KEY = "wallSwapBestScores";
+  let bestScores = {};
+  try {
+    bestScores = JSON.parse(localStorage.getItem(BEST_SCORES_KEY) || "{}");
+  } catch {
+    bestScores = {};
+  }
 
   const keys = {
     left: false,
@@ -783,11 +789,23 @@
     if (Math.hypot(px - lvl.goal.x, py - lvl.goal.y) < lvl.goal.r + 14) {
       Sound.win();
       const collected = levelCores.filter((c) => c.collected).length;
+      const score = collected * 500 + Math.round(Math.max(0, levelTimeRemaining) * 20);
+      const prevBest = bestScores[currentLevelIdx] || 0;
+      if (score > prevBest) {
+        bestScores[currentLevelIdx] = score;
+        try {
+          localStorage.setItem(BEST_SCORES_KEY, JSON.stringify(bestScores));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+      const best = bestScores[currentLevelIdx];
+
       if (currentLevelIdx + 1 < LEVELS.length) {
-        levelStats.textContent = `Time: ${levelTime.toFixed(1)}s | Cores: ${collected}/${levelCores.length}`;
+        levelStats.textContent = `Stars: ${collected}/3 | Score: ${score} | Best: ${best}`;
         setOverlay("level_complete");
       } else {
-        finalStats.textContent = `Total Time: ${totalTime.toFixed(1)}s | Deaths: ${deaths}`;
+        finalStats.textContent = `Total Time: ${totalTime.toFixed(1)}s | Deaths: ${deaths} | Final Score: ${score}`;
         setOverlay("victory");
       }
     }
