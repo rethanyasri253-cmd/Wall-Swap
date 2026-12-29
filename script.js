@@ -381,8 +381,27 @@
 
   function swapPhase() {
     if (gameState !== "playing") return;
-    activePhase = activePhase === "A" ? "B" : "A";
-    player.currentPath = activePhase === "A" ? "front" : "back";
+    const nextPhase = activePhase === "A" ? "B" : "A";
+    const targetLayer = nextPhase === "A" ? "front" : "back";
+    const lvl = LEVELS[currentLevelIdx];
+
+    // Prevent swapping if the target path has a blocking object overlapping the player
+    const blocked = lvl.platforms.some((p) => {
+      const layer = p.layer || p.type || "shared";
+      const matchesTarget =
+        (targetLayer === "front" && (layer === "front" || layer === "A")) ||
+        (targetLayer === "back" && (layer === "back" || layer === "B"));
+      return matchesTarget && rectsOverlap(player, p);
+    });
+
+    if (blocked) {
+      screenShake = 0.06;
+      Sound.play(150, "sawtooth", 0.08, 0.08, 120);
+      return;
+    }
+
+    activePhase = nextPhase;
+    player.currentPath = targetLayer;
     const color = activePhase === "A" ? "#00f0ff" : "#ff8c00";
     spawnParticles(player.x + player.w / 2, player.y + player.h / 2, color, 16, 200);
     screenShake = 0.08;
