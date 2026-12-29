@@ -32,7 +32,7 @@
     </header>
 
     <main class="canvas-wrapper">
-      <canvas id="gameCanvas" width="960" height="540"></canvas>
+      <canvas id="gameCanvas" width="800" height="450"></canvas>
 
       <!-- Start Overlay -->
       <div class="overlay active" id="start-overlay">
@@ -79,6 +79,17 @@
         </div>
       </div>
     </main>
+
+    <div class="touch-controls" id="touch-controls">
+      <div class="touch-group">
+        <button class="touch-btn" id="touch-left" aria-label="Move Left">◀</button>
+        <button class="touch-btn" id="touch-right" aria-label="Move Right">▶</button>
+      </div>
+      <div class="touch-group">
+        <button class="touch-btn touch-swap" id="touch-swap" aria-label="Swap Phase">SWAP</button>
+        <button class="touch-btn touch-jump" id="touch-jump" aria-label="Jump">▲</button>
+      </div>
+    </div>
 
     <footer class="controls-bar">
       <span><strong>Move:</strong> A/D or ←/→</span>

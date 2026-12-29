@@ -28,6 +28,11 @@
   const restartBtn = document.getElementById("restart-btn");
   const pauseBtn = document.getElementById("pause-btn");
 
+  const touchLeft = document.getElementById("touch-left");
+  const touchRight = document.getElementById("touch-right");
+  const touchJump = document.getElementById("touch-jump");
+  const touchSwap = document.getElementById("touch-swap");
+
   // Constants
   const WIDTH = canvas.width;   // 960
   const HEIGHT = canvas.height; // 540
@@ -431,6 +436,49 @@
     if (gameState === "playing") setOverlay("paused");
     else if (gameState === "paused") setOverlay("playing");
   });
+
+  // Touch & Mouse Controls
+  function bindHoldButton(el, onDown, onUp) {
+    if (!el) return;
+    const start = (e) => {
+      e.preventDefault();
+      onDown();
+    };
+    const end = (e) => {
+      e.preventDefault();
+      onUp();
+    };
+    el.addEventListener("touchstart", start, { passive: false });
+    el.addEventListener("touchend", end, { passive: false });
+    el.addEventListener("touchcancel", end, { passive: false });
+    el.addEventListener("mousedown", start);
+    el.addEventListener("mouseup", end);
+    el.addEventListener("mouseleave", end);
+  }
+
+  bindHoldButton(touchLeft, () => { keys.left = true; }, () => { keys.left = false; });
+  bindHoldButton(touchRight, () => { keys.right = true; }, () => { keys.right = false; });
+  bindHoldButton(
+    touchJump,
+    () => {
+      if (!keys.jumpHeld) player.jumpBufferTimer = JUMP_BUFFER_TIME;
+      keys.jumpHeld = true;
+    },
+    () => {
+      keys.jumpHeld = false;
+      if (player.vy < -180) player.vy *= 0.55;
+    }
+  );
+  if (touchSwap) {
+    touchSwap.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      swapPhase();
+    }, { passive: false });
+    touchSwap.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      swapPhase();
+    });
+  }
 
   // Physics & Update
   function update(dt) {
