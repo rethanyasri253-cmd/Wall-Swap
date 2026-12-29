@@ -23,6 +23,7 @@
   const levelStats = document.getElementById("level-stats");
   const finalStats = document.getElementById("final-stats");
   const levelsList = document.getElementById("levels-list");
+  const scoreboardTotal = document.getElementById("scoreboard-total");
 
   const startBtn = document.getElementById("start-btn");
   const levelsBtn = document.getElementById("levels-btn");
@@ -295,11 +296,15 @@
   let particles = [];
   let levelCores = [];
   const BEST_SCORES_KEY = "wallSwapBestScores";
+  const UNLOCKED_KEY = "wallSwapUnlockedLevel";
   let bestScores = {};
+  let unlockedLevel = 0;
   try {
     bestScores = JSON.parse(localStorage.getItem(BEST_SCORES_KEY) || "{}");
+    unlockedLevel = parseInt(localStorage.getItem(UNLOCKED_KEY) || "0", 10) || 0;
   } catch {
     bestScores = {};
+    unlockedLevel = 0;
   }
 
   const keys = {
@@ -510,20 +515,34 @@
   function renderLevelsMenu() {
     if (!levelsList) return;
     levelsList.innerHTML = "";
+    let totalScore = 0;
+
     LEVELS.forEach((lvl, idx) => {
       const btn = document.createElement("button");
       btn.className = "level-item-btn";
+      const unlocked = idx <= unlockedLevel;
       const best = bestScores[idx] || 0;
-      btn.innerHTML = `<span>${idx + 1}. ${lvl.name}</span><span>Best: ${best}</span>`;
-      btn.addEventListener("click", () => {
-        Sound.init();
-        deaths = 0;
-        totalTime = 0;
-        loadLevel(idx);
-        setOverlay("playing");
-      });
+      totalScore += best;
+
+      if (unlocked) {
+        btn.innerHTML = `<span>${idx + 1}. ${lvl.name}</span><span>Best: ${best}</span>`;
+        btn.addEventListener("click", () => {
+          Sound.init();
+          deaths = 0;
+          totalTime = 0;
+          loadLevel(idx);
+          setOverlay("playing");
+        });
+      } else {
+        btn.disabled = true;
+        btn.innerHTML = `<span>${idx + 1}. ${lvl.name}</span><span>🔒 Locked</span>`;
+      }
       levelsList.appendChild(btn);
     });
+
+    if (scoreboardTotal) {
+      scoreboardTotal.textContent = `TOTAL SCORE: ${totalScore}`;
+    }
   }
 
   // Button Listeners
@@ -547,8 +566,10 @@
   settingsSoundBtn.addEventListener("click", toggleMute);
   resetScoresBtn.addEventListener("click", () => {
     bestScores = {};
+    unlockedLevel = 0;
     try {
       localStorage.removeItem(BEST_SCORES_KEY);
+      localStorage.removeItem(UNLOCKED_KEY);
     } catch {
       // Ignore storage errors
     }
@@ -855,6 +876,14 @@
         bestScores[currentLevelIdx] = score;
         try {
           localStorage.setItem(BEST_SCORES_KEY, JSON.stringify(bestScores));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+      if (currentLevelIdx + 1 > unlockedLevel && currentLevelIdx + 1 < LEVELS.length) {
+        unlockedLevel = currentLevelIdx + 1;
+        try {
+          localStorage.setItem(UNLOCKED_KEY, String(unlockedLevel));
         } catch {
           // Ignore storage quota errors
         }
