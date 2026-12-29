@@ -223,26 +223,26 @@
       ]
     },
     {
-      name: "Skyline Ascent",
-      spawn: { x: 70, y: 430 },
-      goal: { x: 860, y: 90, r: 22 },
+      name: "Crusher Gauntlet",
+      spawn: { x: 45, y: 340 },
+      goal: { x: 740, y: 155, r: 22 },
       platforms: [
-        { x: 20, y: 480, w: 160, h: 60, type: "solid" },
-        { x: 210, y: 410, w: 110, h: 22, type: "A" },
-        { x: 360, y: 340, w: 110, h: 22, type: "B" },
-        { x: 210, y: 260, w: 110, h: 22, type: "A" },
-        { x: 380, y: 180, w: 120, h: 22, type: "B" },
-        { x: 560, y: 240, w: 26, h: 180, type: "A" },
-        { x: 690, y: 160, w: 26, h: 180, type: "B" },
-        { x: 780, y: 135, w: 160, h: 26, type: "solid" }
+        createFloor(0, 390, 140, 60, "shared"),
+        createFloor(165, 360, 150, 22, "front"),
+        createCrusher(225, 150, 30, 65, 295, 165, "shared"),
+        createFloor(345, 310, 150, 22, "back"),
+        createCrusher(405, 110, 30, 65, 245, 185, "shared"),
+        createFloor(525, 250, 130, 22, "front"),
+        createCrusher(575, 70, 28, 60, 190, 175, "shared"),
+        createFloor(680, 195, 120, 30, "shared")
       ],
       cores: [
-        { x: 265, y: 220 },
-        { x: 440, y: 140 },
-        { x: 625, y: 200 }
+        { x: 240, y: 325 },
+        { x: 420, y: 275 },
+        { x: 590, y: 215 }
       ],
       spikes: [
-        { x: 0, y: 520, w: 960, h: 20 }
+        createSpike(140, 434, 660, 16, "shared")
       ]
     },
     {
