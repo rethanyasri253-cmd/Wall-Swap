@@ -18,6 +18,7 @@
   const howtoOverlay = document.getElementById("howto-overlay");
   const settingsOverlay = document.getElementById("settings-overlay");
   const pauseOverlay = document.getElementById("pause-overlay");
+  const gameoverOverlay = document.getElementById("gameover-overlay");
   const levelOverlay = document.getElementById("level-overlay");
   const victoryOverlay = document.getElementById("victory-overlay");
   const levelStats = document.getElementById("level-stats");
@@ -39,6 +40,7 @@
   const resetScoresBtn = document.getElementById("reset-scores-btn");
   const resumeBtn = document.getElementById("resume-btn");
   const pauseRestartBtn = document.getElementById("pause-restart-btn");
+  const retryBtn = document.getElementById("retry-btn");
   const nextLevelBtn = document.getElementById("next-level-btn");
   const playAgainBtn = document.getElementById("play-again-btn");
   const muteBtn = document.getElementById("mute-btn");
@@ -447,7 +449,8 @@
     screenShake = 0.22;
     spawnParticles(player.x + player.w / 2, player.y + player.h / 2, "#ff4d6d", 26, 300);
     Sound.death();
-    loadLevel(currentLevelIdx);
+    updateHUD();
+    setOverlay("gameover");
   }
 
   function setOverlay(state) {
@@ -460,6 +463,7 @@
     howtoOverlay.classList.toggle("active", state === "howto");
     settingsOverlay.classList.toggle("active", state === "settings");
     pauseOverlay.classList.toggle("active", state === "paused");
+    gameoverOverlay.classList.toggle("active", state === "gameover");
     levelOverlay.classList.toggle("active", state === "level_complete");
     victoryOverlay.classList.toggle("active", state === "victory");
   }
@@ -486,8 +490,9 @@
       swapPhase();
     }
 
-    if (code === "KeyR" && !e.repeat && gameState === "playing") {
+    if (code === "KeyR" && !e.repeat && (gameState === "playing" || gameState === "gameover")) {
       loadLevel(currentLevelIdx);
+      setOverlay("playing");
     }
 
     if ((code === "KeyP" || code === "Escape") && !e.repeat) {
@@ -626,6 +631,10 @@
 
   resumeBtn.addEventListener("click", () => setOverlay("playing"));
   pauseRestartBtn.addEventListener("click", () => {
+    loadLevel(currentLevelIdx);
+    setOverlay("playing");
+  });
+  retryBtn.addEventListener("click", () => {
     loadLevel(currentLevelIdx);
     setOverlay("playing");
   });

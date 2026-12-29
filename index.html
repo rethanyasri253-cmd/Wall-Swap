@@ -113,6 +113,15 @@
         </div>
       </div>
 
+      <!-- Game Over Overlay -->
+      <div class="overlay" id="gameover-overlay">
+        <div class="overlay-card">
+          <h2>GAME OVER</h2>
+          <p class="subtitle" id="gameover-reason">Watch out for hazards!</p>
+          <button class="primary-btn" id="retry-btn">RETRY LEVEL</button>
+        </div>
+      </div>
+
       <!-- Level Complete Overlay -->
       <div class="overlay" id="level-overlay">
         <div class="overlay-card">
@@ -133,14 +142,10 @@
     </main>
 
     <div class="touch-controls" id="touch-controls">
-      <div class="touch-group">
-        <button class="touch-btn" id="touch-left" aria-label="Move Left">◀</button>
-        <button class="touch-btn" id="touch-right" aria-label="Move Right">▶</button>
-      </div>
-      <div class="touch-group">
-        <button class="touch-btn touch-swap" id="touch-swap" aria-label="Swap Phase">SWAP</button>
-        <button class="touch-btn touch-jump" id="touch-jump" aria-label="Jump">▲</button>
-      </div>
+      <button class="touch-btn" id="touch-left" aria-label="Move Left">◀</button>
+      <button class="touch-btn" id="touch-right" aria-label="Move Right">▶</button>
+      <button class="touch-btn touch-swap" id="touch-swap" aria-label="Swap Phase">SWAP</button>
+      <button class="touch-btn touch-jump" id="touch-jump" aria-label="Jump">▲</button>
     </div>
 
     <footer class="controls-bar">
