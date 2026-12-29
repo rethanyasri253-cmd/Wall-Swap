@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wall Swap — 2D Phase Platformer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hud">
+      <div class="hud-left">
+        <div class="brand">WALL<span>SWAP</span></div>
+        <div class="stat-pill" id="level-display">LEVEL 1 / 5</div>
+        <div class="stat-pill" id="cores-display">CORES: 0 / 0</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="phase-indicator phase-a" id="phase-indicator">
+          <span class="phase-dot"></span>
+          <span id="phase-label">PHASE A (CYAN)</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-pill" id="timer-display">00:00.0</div>
+        <div class="stat-pill" id="deaths-display">DEATHS: 0</div>
+        <button class="icon-btn" id="mute-btn" title="Toggle Sound (M)">🔊</button>
+        <button class="icon-btn" id="restart-btn" title="Restart Level (R)">↻</button>
+        <button class="icon-btn" id="pause-btn" title="Pause (P)">⏸</button>
+      </div>
+    </header>
+
+    <main class="canvas-wrapper">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+      <!-- Start Overlay -->
+      <div class="overlay active" id="start-overlay">
+        <div class="overlay-card">
+          <h1>WALL <span>SWAP</span></h1>
+          <p class="subtitle">Shift dimensions. Master the walls. Reach the portal.</p>
+          <div class="controls-grid">
+            <div class="control-item"><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> <span>Move</span></div>
+            <div class="control-item"><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Z</kbd> <span>Jump &amp; Wall-Jump</span></div>
+            <div class="control-item"><kbd>SPACE</kbd> / <kbd>SHIFT</kbd> <span>Swap Phase</span></div>
+            <div class="control-item"><kbd>R</kbd> <span>Restart Level</span></div>
+          </div>
+          <p class="tip">Solid <span class="cyan-text">Cyan</span> &amp; <span class="magenta-text">Magenta</span> walls swap between solid and ghosted when you shift phase!</p>
+          <button class="primary-btn" id="start-btn">START GAME</button>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="overlay" id="pause-overlay">
+        <div class="overlay-card">
+          <h2>PAUSED</h2>
+          <div class="btn-group">
+            <button class="primary-btn" id="resume-btn">RESUME</button>
+            <button class="secondary-btn" id="pause-restart-btn">RESTART LEVEL</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Complete Overlay -->
+      <div class="overlay" id="level-overlay">
+        <div class="overlay-card">
+          <h2>LEVEL COMPLETE!</h2>
+          <p class="subtitle" id="level-stats">Time: 0.0s | Cores: 0/0</p>
+          <button class="primary-btn" id="next-level-btn">NEXT LEVEL</button>
+        </div>
+      </div>
+
+      <!-- Victory Overlay -->
+      <div class="overlay" id="victory-overlay">
+        <div class="overlay-card">
+          <h2>YOU MASTERED WALL SWAP!</h2>
+          <p class="subtitle" id="final-stats">Total Time: 0.0s | Deaths: 0</p>
+          <button class="primary-btn" id="play-again-btn">PLAY AGAIN</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls-bar">
+      <span><strong>Move:</strong> A/D or ←/→</span>
+      <span><strong>Jump / Wall-Jump:</strong> W / ↑ / Z</span>
+      <span><strong>Wall Swap:</strong> Space / Shift / X</span>
+      <span><strong>Restart:</strong> R</span>
+      <span><strong>Pause:</strong> P</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
