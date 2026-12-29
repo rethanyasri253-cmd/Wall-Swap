@@ -94,6 +94,60 @@
     }
   };
 
+  // Reusable Level Object Builders
+  // layer: "front" (Phase A / Cyan), "back" (Phase B / Orange), "shared" (always active)
+  function createFloor(x, y, w, h = 24, layer = "shared") {
+    return { kind: "floor", x, y, w, h, layer };
+  }
+
+  function createWall(x, y, w = 24, h = 140, layer = "shared") {
+    return { kind: "wall", x, y, w, h, layer };
+  }
+
+  function createSpike(x, y, w, h = 16, layer = "shared") {
+    return { kind: "spike", x, y, w, h, layer };
+  }
+
+  function createMovingPlatform(x, y, w, h, endX, endY, speed = 80, layer = "shared") {
+    return {
+      kind: "moving",
+      x,
+      y,
+      w,
+      h,
+      startX: x,
+      startY: y,
+      endX,
+      endY,
+      speed,
+      progress: 0,
+      dir: 1,
+      dx: 0,
+      dy: 0,
+      layer
+    };
+  }
+
+  function createCrusher(x, y, w, h, endY, speed = 150, layer = "shared") {
+    return {
+      kind: "crusher",
+      x,
+      y,
+      w,
+      h,
+      startX: x,
+      startY: y,
+      endX: x,
+      endY,
+      speed,
+      progress: 0,
+      dir: 1,
+      dx: 0,
+      dy: 0,
+      layer
+    };
+  }
+
   // Level Definitions
   // types: 'solid' (always solid), 'A' (solid in Phase A), 'B' (solid in Phase B), 'spike'
   const LEVELS = [
@@ -259,9 +313,15 @@
     );
   }
 
+  function isLayerActive(layer) {
+    if (layer === "shared" || layer === "solid") return true;
+    if (layer === "front" || layer === "A") return activePhase === "A";
+    if (layer === "back" || layer === "B") return activePhase === "B";
+    return false;
+  }
+
   function isPlatformSolid(p) {
-    if (p.type === "solid") return true;
-    return p.type === activePhase;
+    return isLayerActive(p.layer || p.type || "shared");
   }
 
   function spawnParticles(x, y, color, count = 14, speed = 220) {
@@ -505,6 +565,27 @@
 
     const lvl = LEVELS[currentLevelIdx];
 
+    // Update moving platforms & crushers
+    for (const p of lvl.platforms) {
+      if (p.kind === "moving" || p.kind === "crusher") {
+        const dist = Math.hypot(p.endX - p.startX, p.endY - p.startY) || 1;
+        const prevX = p.x;
+        const prevY = p.y;
+        p.progress += (p.speed / dist) * p.dir * dt;
+        if (p.progress >= 1) {
+          p.progress = 1;
+          p.dir = -1;
+        } else if (p.progress <= 0) {
+          p.progress = 0;
+          p.dir = 1;
+        }
+        p.x = p.startX + (p.endX - p.startX) * p.progress;
+        p.y = p.startY + (p.endY - p.startY) * p.progress;
+        p.dx = p.x - prevX;
+        p.dy = p.y - prevY;
+      }
+    }
+
     // Horizontal movement
     let moveDir = 0;
     if (keys.left) moveDir -= 1;
@@ -626,9 +707,16 @@
       return;
     }
 
-    // Spike collisions
+    // Spike & Crusher collisions
     for (const s of lvl.spikes) {
+      if (!isLayerActive(s.layer || "shared")) continue;
       if (rectsOverlap(player, s)) {
+        killPlayer();
+        return;
+      }
+    }
+    for (const p of lvl.platforms) {
+      if (p.kind === "crusher" && isPlatformSolid(p) && rectsOverlap(player, p)) {
         killPlayer();
         return;
       }
@@ -685,15 +773,27 @@
 
   function drawPlatforms(lvl) {
     for (const p of lvl.platforms) {
-      const solid = isPlatformSolid(p);
-      if (p.type === "solid") {
+      const layer = p.layer || p.type || "shared";
+      const solid = isLayerActive(layer);
+      if (p.kind === "crusher") {
+        ctx.save();
+        ctx.globalAlpha = solid ? 1 : 0.25;
+        ctx.shadowColor = "#ff2e4c";
+        ctx.shadowBlur = solid ? 14 : 0;
+        ctx.fillStyle = "#3a0e24";
+        ctx.fillRect(p.x, p.y, p.w, p.h);
+        ctx.strokeStyle = "#ff2e4c";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(p.x + 1, p.y + 1, p.w - 2, p.h - 2);
+        ctx.restore();
+      } else if (layer === "shared" || layer === "solid") {
         ctx.fillStyle = "#222b45";
         ctx.fillRect(p.x, p.y, p.w, p.h);
         ctx.strokeStyle = "#3c4b75";
         ctx.lineWidth = 2;
         ctx.strokeRect(p.x + 1, p.y + 1, p.w - 2, p.h - 2);
       } else {
-        const isA = p.type === "A";
+        const isA = layer === "front" || layer === "A";
         const baseColor = isA ? "#00f0ff" : "#ff8c00";
         if (solid) {
           ctx.save();
@@ -809,6 +909,27 @@
 
     drawBackground();
     const lvl = LEVELS[currentLevelIdx];
+
+    // Update moving platforms & crushers
+    for (const p of lvl.platforms) {
+      if (p.kind === "moving" || p.kind === "crusher") {
+        const dist = Math.hypot(p.endX - p.startX, p.endY - p.startY) || 1;
+        const prevX = p.x;
+        const prevY = p.y;
+        p.progress += (p.speed / dist) * p.dir * dt;
+        if (p.progress >= 1) {
+          p.progress = 1;
+          p.dir = -1;
+        } else if (p.progress <= 0) {
+          p.progress = 0;
+          p.dir = 1;
+        }
+        p.x = p.startX + (p.endX - p.startX) * p.progress;
+        p.y = p.startY + (p.endY - p.startY) * p.progress;
+        p.dx = p.x - prevX;
+        p.dy = p.y - prevY;
+      }
+    }
     drawPlatforms(lvl);
     drawSpikes(lvl);
     drawCores(time);
