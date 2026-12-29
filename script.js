@@ -603,10 +603,23 @@
           p.progress = 0;
           p.dir = 1;
         }
-        p.x = p.startX + (p.endX - p.startX) * p.progress;
-        p.y = p.startY + (p.endY - p.startY) * p.progress;
+        const eased = 0.5 - 0.5 * Math.cos(p.progress * Math.PI);
+        p.x = p.startX + (p.endX - p.startX) * eased;
+        p.y = p.startY + (p.endY - p.startY) * eased;
         p.dx = p.x - prevX;
         p.dy = p.y - prevY;
+      }
+    }
+
+    // Carry player if standing on a moving platform
+    if (player.onGround) {
+      const footProbe = { x: player.x, y: player.y + player.h, w: player.w, h: 3 };
+      for (const p of lvl.platforms) {
+        if (p.kind === "moving" && isPlatformSolid(p) && rectsOverlap(footProbe, p)) {
+          player.x += p.dx;
+          player.y += p.dy;
+          break;
+        }
       }
     }
 
@@ -957,10 +970,23 @@
           p.progress = 0;
           p.dir = 1;
         }
-        p.x = p.startX + (p.endX - p.startX) * p.progress;
-        p.y = p.startY + (p.endY - p.startY) * p.progress;
+        const eased = 0.5 - 0.5 * Math.cos(p.progress * Math.PI);
+        p.x = p.startX + (p.endX - p.startX) * eased;
+        p.y = p.startY + (p.endY - p.startY) * eased;
         p.dx = p.x - prevX;
         p.dy = p.y - prevY;
+      }
+    }
+
+    // Carry player if standing on a moving platform
+    if (player.onGround) {
+      const footProbe = { x: player.x, y: player.y + player.h, w: player.w, h: 3 };
+      for (const p of lvl.platforms) {
+        if (p.kind === "moving" && isPlatformSolid(p) && rectsOverlap(footProbe, p)) {
+          player.x += p.dx;
+          player.y += p.dy;
+          break;
+        }
       }
     }
     drawPlatforms(lvl);
