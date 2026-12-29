@@ -305,14 +305,14 @@
       phaseLabel.textContent = "PHASE A (CYAN)";
     } else {
       phaseIndicator.className = "phase-indicator phase-b";
-      phaseLabel.textContent = "PHASE B (MAGENTA)";
+      phaseLabel.textContent = "PHASE B (ORANGE)";
     }
   }
 
   function swapPhase() {
     if (gameState !== "playing") return;
     activePhase = activePhase === "A" ? "B" : "A";
-    const color = activePhase === "A" ? "#00f0ff" : "#ff2a85";
+    const color = activePhase === "A" ? "#00f0ff" : "#ff8c00";
     spawnParticles(player.x + player.w / 2, player.y + player.h / 2, color, 16, 200);
     screenShake = 0.08;
     Sound.swap(activePhase === "A");
@@ -610,11 +610,11 @@
 
   // Rendering
   function drawBackground() {
-    ctx.fillStyle = "#080b14";
+    ctx.fillStyle = "#110822";
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-    // Subtle grid
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.035)";
+    // Subtle purple-tinted grid
+    ctx.strokeStyle = "rgba(180, 140, 255, 0.05)";
     ctx.lineWidth = 1;
     const step = 40;
     for (let x = 0; x <= WIDTH; x += step) {
@@ -642,12 +642,12 @@
         ctx.strokeRect(p.x + 1, p.y + 1, p.w - 2, p.h - 2);
       } else {
         const isA = p.type === "A";
-        const baseColor = isA ? "#00f0ff" : "#ff2a85";
+        const baseColor = isA ? "#00f0ff" : "#ff8c00";
         if (solid) {
           ctx.save();
           ctx.shadowColor = baseColor;
-          ctx.shadowBlur = 12;
-          ctx.fillStyle = isA ? "rgba(0, 240, 255, 0.25)" : "rgba(255, 42, 133, 0.25)";
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = isA ? "rgba(0, 240, 255, 0.28)" : "rgba(255, 140, 0, 0.28)";
           ctx.fillRect(p.x, p.y, p.w, p.h);
           ctx.strokeStyle = baseColor;
           ctx.lineWidth = 2.5;
@@ -656,7 +656,7 @@
         } else {
           ctx.save();
           ctx.setLineDash([6, 6]);
-          ctx.strokeStyle = isA ? "rgba(0, 240, 255, 0.28)" : "rgba(255, 42, 133, 0.28)";
+          ctx.strokeStyle = isA ? "rgba(0, 240, 255, 0.3)" : "rgba(255, 140, 0, 0.3)";
           ctx.lineWidth = 1.5;
           ctx.strokeRect(p.x + 1, p.y + 1, p.w - 2, p.h - 2);
           ctx.restore();
@@ -666,7 +666,10 @@
   }
 
   function drawSpikes(lvl) {
-    ctx.fillStyle = "#ff4d6d";
+    ctx.save();
+    ctx.shadowColor = "#ff2e4c";
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = "#ff2e4c";
     for (const s of lvl.spikes) {
       const toothW = 14;
       const count = Math.max(1, Math.floor(s.w / toothW));
@@ -681,6 +684,7 @@
         ctx.fill();
       }
     }
+    ctx.restore();
   }
 
   function drawCores(time) {
@@ -721,7 +725,7 @@
   }
 
   function drawPlayer() {
-    const color = activePhase === "A" ? "#00f0ff" : "#ff2a85";
+    const color = activePhase === "A" ? "#00f0ff" : "#ff8c00";
     ctx.save();
     ctx.shadowColor = color;
     ctx.shadowBlur = 14;

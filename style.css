@@ -1,13 +1,14 @@
 :root {
-  --bg-dark: #090b14;
-  --panel-bg: #111626;
-  --border-color: #232b45;
-  --text-main: #e8ecf8;
-  --text-muted: #8b95b5;
+  --bg-dark: #10081f;
+  --panel-bg: #180d2e;
+  --border-color: #321d59;
+  --text-main: #f2ecff;
+  --text-muted: #a695c7;
   --cyan: #00f0ff;
-  --cyan-glow: rgba(0, 240, 255, 0.35);
-  --magenta: #ff2a85;
-  --magenta-glow: rgba(255, 42, 133, 0.35);
+  --cyan-glow: rgba(0, 240, 255, 0.4);
+  --orange: #ff8c00;
+  --orange-glow: rgba(255, 140, 0, 0.42);
+  --red-hazard: #ff2e4c;
   --gold: #ffd166;
 }
 
@@ -19,7 +20,7 @@
 }
 
 body {
-  background: radial-gradient(circle at top, #151b33 0%, var(--bg-dark) 70%);
+  background: radial-gradient(circle at top, #241247 0%, var(--bg-dark) 72%);
   color: var(--text-main);
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   min-height: 100vh;
@@ -65,7 +66,7 @@ body {
 }
 
 .brand span {
-  color: var(--magenta);
+  color: var(--orange);
 }
 
 .stat-pill {
@@ -99,10 +100,10 @@ body {
 }
 
 .phase-indicator.phase-b {
-  background: rgba(255, 42, 133, 0.12);
-  border: 1px solid var(--magenta);
-  color: var(--magenta);
-  box-shadow: 0 0 14px var(--magenta-glow);
+  background: rgba(255, 140, 0, 0.14);
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  box-shadow: 0 0 14px var(--orange-glow);
 }
 
 .phase-dot {
@@ -139,7 +140,7 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #070911;
+  background: #0d061a;
   border: 2px solid var(--border-color);
   border-radius: 14px;
   overflow: hidden;
@@ -191,7 +192,7 @@ canvas {
 }
 
 .overlay-card h1 span {
-  color: var(--magenta);
+  color: var(--orange);
 }
 
 .overlay-card h2 {
@@ -254,8 +255,8 @@ kbd {
   font-weight: 700;
 }
 
-.magenta-text {
-  color: var(--magenta);
+.orange-text {
+  color: var(--orange);
   font-weight: 700;
 }
 
