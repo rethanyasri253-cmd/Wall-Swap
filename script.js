@@ -279,6 +279,7 @@
   let deaths = 0;
   let totalTime = 0;
   let levelTime = 0;
+  let levelTimeRemaining = 40;
   let screenShake = 0;
   let particles = [];
   let levelCores = [];
@@ -358,6 +359,7 @@
     activePhase = "A";
     player.currentPath = "front";
     levelTime = 0;
+    levelTimeRemaining = lvl.timeLimit || 45;
     particles = [];
     levelCores = lvl.cores.map((c) => ({ x: c.x, y: c.y, collected: false }));
     updateHUD();
@@ -368,7 +370,7 @@
     const collected = levelCores.filter((c) => c.collected).length;
     coresDisplay.textContent = `CORES: ${collected} / ${levelCores.length}`;
     deathsDisplay.textContent = `DEATHS: ${deaths}`;
-    timerDisplay.textContent = `${totalTime.toFixed(1)}s`;
+    timerDisplay.textContent = `TIME: ${Math.max(0, levelTimeRemaining).toFixed(1)}s`;
 
     if (activePhase === "A") {
       phaseIndicator.className = "phase-indicator phase-a";
@@ -585,7 +587,13 @@
 
     totalTime += dt;
     levelTime += dt;
-    timerDisplay.textContent = `${totalTime.toFixed(1)}s`;
+    levelTimeRemaining -= dt;
+    timerDisplay.textContent = `TIME: ${Math.max(0, levelTimeRemaining).toFixed(1)}s`;
+
+    if (levelTimeRemaining <= 0) {
+      killPlayer();
+      return;
+    }
 
     const lvl = LEVELS[currentLevelIdx];
 
@@ -906,18 +914,29 @@
 
   function drawGoal(lvl, time) {
     const { x, y, r } = lvl.goal;
+    const doorW = 34;
+    const doorH = 48;
+    const dx = x - doorW / 2;
+    const dy = y - doorH / 2;
+    const pulse = 0.75 + Math.sin(time * 5) * 0.25;
+
     ctx.save();
     ctx.shadowColor = "#4ade80";
-    ctx.shadowBlur = 20;
+    ctx.shadowBlur = 18 * pulse;
+
+    // Door frame
+    ctx.fillStyle = "rgba(74, 222, 128, 0.18)";
+    ctx.fillRect(dx, dy, doorW, doorH);
     ctx.strokeStyle = "#4ade80";
     ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(x, y, r + Math.sin(time * 5) * 2.5, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.strokeRect(dx, dy, doorW, doorH);
 
-    ctx.fillStyle = "rgba(74, 222, 128, 0.22)";
+    // Door arch/inner glow & handle
+    ctx.fillStyle = "rgba(74, 222, 128, 0.35)";
+    ctx.fillRect(dx + 5, dy + 6, doorW - 10, doorH - 10);
+    ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.arc(x, y, r - 4, 0, Math.PI * 2);
+    ctx.arc(dx + doorW - 9, dy + doorH / 2, 2.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
