@@ -33,6 +33,9 @@
   const howtoBackBtn = document.getElementById("howto-back-btn");
   const settingsBackBtn = document.getElementById("settings-back-btn");
   const settingsSoundBtn = document.getElementById("settings-sound-btn");
+  const settingsTimeBtn = document.getElementById("settings-time-btn");
+  const settingsTouchBtn = document.getElementById("settings-touch-btn");
+  const unlockAllBtn = document.getElementById("unlock-all-btn");
   const resetScoresBtn = document.getElementById("reset-scores-btn");
   const resumeBtn = document.getElementById("resume-btn");
   const pauseRestartBtn = document.getElementById("pause-restart-btn");
@@ -297,15 +300,20 @@
   let levelCores = [];
   const BEST_SCORES_KEY = "wallSwapBestScores";
   const UNLOCKED_KEY = "wallSwapUnlockedLevel";
+  const SETTINGS_KEY = "wallSwapSettings";
   let bestScores = {};
   let unlockedLevel = 0;
+  let settings = { sound: true, extraTime: false, touch: true };
   try {
     bestScores = JSON.parse(localStorage.getItem(BEST_SCORES_KEY) || "{}");
     unlockedLevel = parseInt(localStorage.getItem(UNLOCKED_KEY) || "0", 10) || 0;
+    const savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+    settings = { ...settings, ...savedSettings };
   } catch {
     bestScores = {};
     unlockedLevel = 0;
   }
+  Sound.muted = !settings.sound;
 
   const keys = {
     left: false,
@@ -382,7 +390,7 @@
     activePhase = "A";
     player.currentPath = "front";
     levelTime = 0;
-    levelTimeRemaining = lvl.timeLimit || 45;
+    levelTimeRemaining = (lvl.timeLimit || 45) + (settings.extraTime ? 15 : 0);
     particles = [];
     levelCores = lvl.cores.map((c) => ({ x: c.x, y: c.y, collected: false }));
     updateHUD();
@@ -504,12 +512,27 @@
     }
   });
 
-  function toggleMute() {
-    Sound.muted = !Sound.muted;
-    muteBtn.textContent = Sound.muted ? "🔇" : "🔊";
-    if (settingsSoundBtn) {
-      settingsSoundBtn.textContent = Sound.muted ? "OFF" : "ON";
+  function saveSettings() {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    } catch {
+      // Ignore storage errors
     }
+  }
+
+  function applySettingsUI() {
+    Sound.muted = !settings.sound;
+    muteBtn.textContent = Sound.muted ? "🔇" : "🔊";
+    if (settingsSoundBtn) settingsSoundBtn.textContent = settings.sound ? "ON" : "OFF";
+    if (settingsTimeBtn) settingsTimeBtn.textContent = settings.extraTime ? "ON" : "OFF";
+    if (settingsTouchBtn) settingsTouchBtn.textContent = settings.touch ? "ON" : "OFF";
+    if (gameShell) gameShell.classList.toggle("hide-touch", !settings.touch);
+  }
+
+  function toggleMute() {
+    settings.sound = !settings.sound;
+    saveSettings();
+    applySettingsUI();
   }
 
   function renderLevelsMenu() {
@@ -564,6 +587,28 @@
   howtoBackBtn.addEventListener("click", () => setOverlay("start"));
   settingsBackBtn.addEventListener("click", () => setOverlay("start"));
   settingsSoundBtn.addEventListener("click", toggleMute);
+  settingsTimeBtn.addEventListener("click", () => {
+    settings.extraTime = !settings.extraTime;
+    saveSettings();
+    applySettingsUI();
+  });
+  settingsTouchBtn.addEventListener("click", () => {
+    settings.touch = !settings.touch;
+    saveSettings();
+    applySettingsUI();
+  });
+  unlockAllBtn.addEventListener("click", () => {
+    unlockedLevel = LEVELS.length - 1;
+    try {
+      localStorage.setItem(UNLOCKED_KEY, String(unlockedLevel));
+    } catch {
+      // Ignore storage errors
+    }
+    unlockAllBtn.textContent = "UNLOCKED!";
+    setTimeout(() => {
+      unlockAllBtn.textContent = "UNLOCK";
+    }, 1000);
+  });
   resetScoresBtn.addEventListener("click", () => {
     bestScores = {};
     unlockedLevel = 0;
@@ -1145,6 +1190,7 @@
     requestAnimationFrame(loop);
   }
 
+  applySettingsUI();
   loadLevel(0);
   requestAnimationFrame(loop);
 })();

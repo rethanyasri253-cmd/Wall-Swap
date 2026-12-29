@@ -53,7 +53,7 @@ body {
 }
 
 .game-shell.is-playing .hud,
-.game-shell.is-playing .touch-controls {
+.game-shell.is-playing:not(.hide-touch) .touch-controls {
   display: flex;
 }
 
