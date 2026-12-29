@@ -954,13 +954,21 @@
     ctx.restore();
   }
 
-  // Main Loop
+  // Main Loop (Fixed 60 FPS simulation with accumulator)
+  const FIXED_DT = 1 / 60;
   let lastTime = performance.now();
-  function loop(now) {
-    const dt = Math.min(0.033, (now - lastTime) / 1000);
-    lastTime = now;
+  let accumulator = 0;
 
-    update(dt);
+  function loop(now) {
+    const frameTime = Math.min(0.1, (now - lastTime) / 1000);
+    lastTime = now;
+    accumulator += frameTime;
+
+    while (accumulator >= FIXED_DT) {
+      update(FIXED_DT);
+      accumulator -= FIXED_DT;
+    }
+
     render(now / 1000);
     requestAnimationFrame(loop);
   }
