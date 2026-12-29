@@ -153,23 +153,24 @@
   const LEVELS = [
     {
       name: "First Shift",
-      spawn: { x: 60, y: 420 },
-      goal: { x: 870, y: 120, r: 22 },
+      hint: "Press SPACE / SWAP to switch between Cyan (Front) & Orange (Back) paths",
+      spawn: { x: 50, y: 340 },
+      goal: { x: 730, y: 155, r: 22 },
       platforms: [
-        { x: 0, y: 480, w: 340, h: 60, type: "solid" },
-        { x: 340, y: 420, w: 150, h: 24, type: "A" },
-        { x: 520, y: 340, w: 150, h: 24, type: "B" },
-        { x: 340, y: 260, w: 150, h: 24, type: "A" },
-        { x: 540, y: 180, w: 160, h: 24, type: "B" },
-        { x: 740, y: 160, w: 220, h: 40, type: "solid" }
+        createFloor(0, 390, 220, 60, "shared"),
+        createFloor(240, 340, 130, 22, "front"),
+        createWall(350, 240, 22, 100, "back"),
+        createFloor(400, 275, 130, 22, "back"),
+        createFloor(550, 210, 120, 22, "front"),
+        createFloor(680, 195, 120, 30, "shared")
       ],
       cores: [
-        { x: 415, y: 380 },
-        { x: 595, y: 300 },
-        { x: 620, y: 140 }
+        { x: 305, y: 305 },
+        { x: 465, y: 240 },
+        { x: 610, y: 175 }
       ],
       spikes: [
-        { x: 340, y: 520, w: 620, h: 20 }
+        createSpike(220, 434, 580, 16, "shared")
       ]
     },
     {
@@ -839,6 +840,20 @@
     ctx.restore();
   }
 
+  function drawStar(cx, cy, spikes, outerR, innerR) {
+    let rot = (Math.PI / 2) * 3;
+    const step = Math.PI / spikes;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - outerR);
+    for (let i = 0; i < spikes; i++) {
+      ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+      rot += step;
+      ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+      rot += step;
+    }
+    ctx.closePath();
+  }
+
   function drawCores(time) {
     for (const c of levelCores) {
       if (c.collected) continue;
@@ -847,12 +862,7 @@
       ctx.shadowColor = "#ffd166";
       ctx.shadowBlur = 12;
       ctx.fillStyle = "#ffd166";
-      ctx.beginPath();
-      ctx.arc(c.x, c.y + bob, 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#fff8dc";
-      ctx.beginPath();
-      ctx.arc(c.x - 2, c.y + bob - 2, 3, 0, Math.PI * 2);
+      drawStar(c.x, c.y + bob, 5, 10, 4.5);
       ctx.fill();
       ctx.restore();
     }
