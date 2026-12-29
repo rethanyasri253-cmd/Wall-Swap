@@ -795,11 +795,12 @@
 
   // Rendering
   function drawBackground() {
-    ctx.fillStyle = "#110822";
+    const isFront = activePhase === "A";
+    ctx.fillStyle = isFront ? "#0d1428" : "#1c0d24";
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-    // Subtle purple-tinted grid
-    ctx.strokeStyle = "rgba(180, 140, 255, 0.05)";
+    // Subtle phase-tinted grid
+    ctx.strokeStyle = isFront ? "rgba(0, 240, 255, 0.06)" : "rgba(255, 140, 0, 0.06)";
     ctx.lineWidth = 1;
     const step = 40;
     for (let x = 0; x <= WIDTH; x += step) {
