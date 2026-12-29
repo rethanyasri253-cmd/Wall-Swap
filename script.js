@@ -3,6 +3,7 @@
 
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
+  const gameShell = document.querySelector(".game-shell");
 
   // UI Elements
   const levelDisplay = document.getElementById("level-display");
@@ -334,6 +335,9 @@
 
   function setOverlay(state) {
     gameState = state;
+    if (gameShell) {
+      gameShell.classList.toggle("is-playing", state === "playing");
+    }
     startOverlay.classList.toggle("active", state === "start");
     pauseOverlay.classList.toggle("active", state === "paused");
     levelOverlay.classList.toggle("active", state === "level_complete");

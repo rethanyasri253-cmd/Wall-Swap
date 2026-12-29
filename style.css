@@ -40,7 +40,7 @@ body {
 }
 
 .hud {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
   background: var(--panel-bg);
@@ -50,6 +50,11 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.game-shell.is-playing .hud,
+.game-shell.is-playing .touch-controls {
+  display: flex;
 }
 
 .hud-left,
@@ -315,7 +320,7 @@ kbd {
 }
 
 .touch-controls {
-  display: flex;
+  display: none;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
