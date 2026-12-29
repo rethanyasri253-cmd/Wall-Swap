@@ -293,9 +293,12 @@
     x: 0,
     y: 0,
     w: 24,
-    h: 32,
+    h: 34,
     vx: 0,
     vy: 0,
+    moveSpeed: MAX_RUN_SPEED,
+    jumpForce: JUMP_VELOCITY,
+    currentPath: "front", // "front" (Phase A / Cyan) or "back" (Phase B / Orange)
     onGround: false,
     wallDir: 0, // -1 left wall, 1 right wall, 0 none
     coyoteTimer: 0,
@@ -353,6 +356,7 @@
     player.coyoteTimer = 0;
     player.jumpBufferTimer = 0;
     activePhase = "A";
+    player.currentPath = "front";
     levelTime = 0;
     particles = [];
     levelCores = lvl.cores.map((c) => ({ x: c.x, y: c.y, collected: false }));
@@ -378,6 +382,7 @@
   function swapPhase() {
     if (gameState !== "playing") return;
     activePhase = activePhase === "A" ? "B" : "A";
+    player.currentPath = activePhase === "A" ? "front" : "back";
     const color = activePhase === "A" ? "#00f0ff" : "#ff8c00";
     spawnParticles(player.x + player.w / 2, player.y + player.h / 2, color, 16, 200);
     screenShake = 0.08;
